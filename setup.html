@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<title>Setup – TickMC</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html" aria-current="page">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://discord.gg/YOUR-INVITE" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<main>
+<div class="doc"><h1>Set up your server</h1>
+<ol class="steps">
+<li><a href="/downloads.html">Download TickMC.jar</a> and put it in your server's <code>plugins</code> folder.</li>
+<li>Restart the server.</li>
+<li>The console shows your dashboard link and password. Operators can type <code>/tickmc</code> to see them again.</li>
+<li>Open the link and enter the password. Share both with anyone who should see the stats.</li></ol>
+<section class="card"><h2>Commands (operators)</h2>
+<p><code>/tickmc</code> link, password and connection status</p>
+<p><code>/tickmc password &lt;new&gt;</code> change the viewing password</p>
+<p><code>/tickmc newlink</code> get a new link</p>
+<p><code>/tickmc delete confirm</code> delete the dashboard and history</p>
+<p><code>/tickmc register</code> create a new dashboard after deleting</p>
+<p><code>/tickmc reload</code> reload config.yml</p>
+<p><code>tickmc owner</code> (console only) the key for the <a href="/manage.html">Manage page</a></p></section>
+<section class="card"><h2>Good to know</h2>
+<p>Each IP address can have 3 servers. Servers on shared hosting may share an IP with other customers.</p>
+<p>History is kept for 150 days. A server that stays silent for 150 days is removed.</p>
+<p>Keep your <code>plugins/TickMC</code> folder private and backed up: it holds your owner key and password.</p>
+<p>On Folia, TPS and MSPT show the slowest region that has players in it.</p></section></div>
+</main>
+<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<script src="/config.js"></script><script src="/assets/common.js"></script>
+</body>
+</html>

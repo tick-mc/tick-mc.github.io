@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<title>TickMC – live Minecraft server stats</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html" aria-current="page">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://discord.gg/YOUR-INVITE" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<main>
+<section class="hero">
+<h1>Know why your server lags.</h1>
+<p>Add one plugin and get a private dashboard with TPS, tick time, memory, players and 150 days of history.</p>
+<div class="actions"><a class="btn" href="/downloads.html">Download the plugin</a><a class="btn ghost" href="/setup.html">See how to set up</a></div>
+<p class="s" id="api-status"></p>
+</section>
+<section class="monitor" aria-label="Tick time demo">
+<div class="monitor-head"><h2>Try it: fill up a pretend server</h2>
+<div class="read"><span id="demo-tps">20.0</span><small>ticks per second</small></div>
+<div class="read"><span id="demo-mspt">0</span><small>ms per tick</small></div></div>
+<canvas id="ticks" role="img" aria-label="Simulated tick times"></canvas>
+<div class="monitor-foot"><label for="load"><span id="demo-players">30</span> players</label><input id="load" type="range" min="0" max="150" value="30"><span class="s">A simulation to show how load affects ticks. Your dashboard shows your server's real numbers.</span></div>
+</section>
+<dl class="ledger">
+<div><dt>Alerts you can't miss</dt><dd>Low TPS, slow ticks and high memory change colour on the dashboard as they happen.</dd></div>
+<div><dt>150 days of history</dt><dd>Look back an hour or five months, see every outage and export it all as CSV.</dd></div>
+<div><dt>Nothing to configure</dt><dd>The plugin registers itself and prints your link and password in the console.</dd></div>
+<div><dt>Paper 1.8 to 26.4.1</dt><dd>One jar for Paper and Folia. Stats are sent in the background.</dd></div>
+<div><dt>Yours to control</dt><dd>Change the password, get a new link or delete the server and its history.</dd></div>
+<div><dt>3 servers per IP</dt><dd>There is no limit on how many servers use TickMC in total.</dd></div>
+</dl>
+<section class="cta"><h2>Put your server on the chart.</h2><a class="btn" href="/downloads.html">Get TickMC.jar</a></section>
+</main>
+<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/status.js"></script><script src="/assets/demo.js"></script>
+</body>
+</html>
