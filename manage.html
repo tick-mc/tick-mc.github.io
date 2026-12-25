@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<title>Manage your server – TickMC</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header><nav class="nav"><a class="logo" href="/index.html">⚡ TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html" aria-current="page">Manage</a><a class="discord" href="https://discord.gg/YOUR-INVITE" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<main>
+<div class="narrow">
+<h2>Manage your server</h2>
+<div id="result" class="msg" role="status" hidden></div>
+<section id="owner-login" class="card">
+<p>Run <code>tickmc owner</code> in your server console and paste the key here. The key is not saved in this browser.</p>
+<form id="owner-form"><label for="key">Owner key</label><input id="key" type="password" autocomplete="off" required><button class="btn">Continue</button></form>
+</section>
+<div id="panel" hidden>
+<section class="card"><h3 id="server-name"></h3><a id="server-url" style="word-break:break-all"></a><p id="server-seen"></p><button id="done" type="button" class="btn ghost">Done</button></section>
+<section class="card"><h3>Change viewing password</h3><form id="password-form"><label for="new-password">New password (8 to 72 characters)</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button class="btn">Change password</button></form></section>
+<section class="card"><h3>New public link</h3><p>The old link stops working.</p><button id="relink" type="button" class="btn ghost">Regenerate link</button></section>
+<section class="card"><h3>Delete server</h3><p>Erases the dashboard and all its analytics. This cannot be undone.</p><form id="delete-form"><label for="confirm">Type DELETE</label><input id="confirm" autocomplete="off"><button class="btn danger">Delete server</button></form></section>
+</div></div>
+</main>
+<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/manage.js"></script>
+</body>
+</html>
