@@ -7,7 +7,7 @@ TickMC is a Minecraft server monitoring plugin that gives you a private web dash
 <p align="center">
   <a href="https://tick-mc.github.io">Website</a> •
   <a href="https://tick-mc.github.io/setup.html">Setup Guide</a> •
-  <a href="https://discord.gg/YOUR-INVITE">Discord</a>
+  <a href="https://dsc.gg/tickmc">Discord</a>
 </p>
 
 ---
@@ -80,7 +80,7 @@ Need help with TickMC?
 
 - [Website](https://tick-mc.github.io)
 - [Setup Guide](https://tick-mc.github.io/setup.html)
-- [Discord](https://discord.gg/YOUR-INVITE)
+- [Discord](https://dsc.gg/tickmc)
 
 ---
 
