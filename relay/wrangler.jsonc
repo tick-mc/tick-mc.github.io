@@ -1,0 +1,14 @@
+{
+  // Deployed by .github/workflows/deploy-relay.yml.
+  "name": "tickmc-relay",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    // The private spudmc.com API. Change this only if the API lives somewhere else.
+    "ORIGIN_URL": "https://spudmc.com/api/index.php",
+    // The GitHub Pages site. Add more comma-separated origins only if you use a custom domain.
+    "ALLOWED_ORIGINS": "https://tick-mc.github.io"
+  }
+}

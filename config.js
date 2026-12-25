@@ -1,5 +1,6 @@
-// The only file you need to edit.
+// The only file you need to edit after the relay is deployed.
 window.TICKMC = {
-  api: 'https://spudmc.com/api/index.php',
-  discord: 'https://dsc.gg/tickmc'  // <-- put your Discord invite link here
+  // Paste the Worker URL printed by GitHub Actions, followed by /index.php.
+  api: 'https://tickmc-relay.YOUR-SUBDOMAIN.workers.dev/index.php',
+  discord: 'https://dsc.gg/tickmc'
 };
