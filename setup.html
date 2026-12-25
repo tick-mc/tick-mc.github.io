@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<meta property="og:title" content="TickMC">
+<meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <title>Setup – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html" aria-current="page">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html" aria-current="page">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Discord</a></nav></header>
 <main>
 <div class="doc"><h1>Set up your server</h1>
 <ol class="steps">
@@ -30,9 +33,9 @@
 <p>Each IP address can have 3 servers. Servers on shared hosting may share an IP with other customers.</p>
 <p>History is kept for 150 days. A server that stays silent for 150 days is removed.</p>
 <p>Keep your <code>plugins/TickMC</code> folder private and backed up: it holds your owner key and password.</p>
-<p>On Folia, TPS and MSPT show the slowest region that has players in it.</p></section></div>
+<p>On Folia, TPS and MSPT show the slowest region that has players in it.</p></section><section class="faq"><h2>Frequently asked questions</h2><details><summary>Will TickMC slow my server down?</summary><p>Sending happens in the background. Plugin usage is measured by sampling the tick thread 50 times a second, which adds a small overhead.</p></details><details><summary>Why is a plugin missing from the list?</summary><p>Only the busiest plugins in each report are listed, and work done off the tick thread is not counted.</p></details><details><summary>I lost my password.</summary><p>Run /tickmc to see it. If it was changed on the website, set a new one with /tickmc password.</p></details></section></div>
 </main>
-<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
 <script src="/config.js"></script><script src="/assets/common.js"></script>
 </body>
 </html>

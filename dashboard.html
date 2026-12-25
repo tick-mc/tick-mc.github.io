@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<meta property="og:title" content="TickMC">
+<meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <title>Dashboard – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Discord</a></nav></header>
 <main>
 <section id="login" class="card narrow" hidden>
 <h2>Server dashboard</h2><div id="login-error" class="msg bad" role="alert" hidden></div>
@@ -20,14 +23,17 @@
 <div class="row"><div><h2 id="name" style="margin:0">Loading…</h2><strong id="state"></strong> <span class="s" id="seen"></span></div><button id="logout" type="button" class="btn ghost push">Sign out</button></div>
 <div id="problem" class="msg bad" role="alert" hidden></div><div id="alerts" aria-live="polite"></div>
 <div class="stats"><article class="card"><div class="k">Players</div><div class="v" id="c-players">–</div></article><article class="card"><div class="k">TPS (1 min)</div><div class="v" id="c-tps">–</div></article><article class="card"><div class="k">MSPT</div><div class="v" id="c-mspt">–</div></article><article class="card"><div class="k">RAM</div><div class="v" id="c-ram">–</div></article><article class="card"><div class="k">Ping</div><div class="v" id="c-ping">–</div></article><article class="card"><div class="k">Peak today (UTC)</div><div class="v" id="c-today">–</div></article><article class="card"><div class="k">All-time peak</div><div class="v" id="c-all">–</div></article><article class="card"><div class="k">Uptime</div><div class="v" id="c-uptime">–</div><div class="s" id="uptime-range"></div></article></div>
-<div class="row"><button type="button" class="btn ghost active" data-range="1h" aria-pressed="true">1 hour</button><button type="button" class="btn ghost" data-range="24h" aria-pressed="false">24 hours</button><button type="button" class="btn ghost" data-range="7d" aria-pressed="false">7 days</button><button type="button" class="btn ghost" data-range="30d" aria-pressed="false">30 days</button><button type="button" class="btn ghost" data-range="150d" aria-pressed="false">150 days</button><button id="export" type="button" class="btn push">Export CSV</button></div>
+<div class="row"><button type="button" class="btn ghost active" data-range="1h" aria-pressed="true">1 hour</button><button type="button" class="btn ghost" data-range="24h" aria-pressed="false">24 hours</button><button type="button" class="btn ghost" data-range="7d" aria-pressed="false">7 days</button><button type="button" class="btn ghost" data-range="30d" aria-pressed="false">30 days</button><button type="button" class="btn ghost" data-range="150d" aria-pressed="false">150 days</button><button id="export" type="button" class="btn ghost push">Export CSV</button></div>
 <div id="empty" class="msg" hidden>No reports in this range yet.</div>
+<div class="duo"><section class="card"><div class="row"><h3 id="health">Health</h3><button type="button" class="btn ghost push" id="copy">Copy report</button></div><p id="health-note" class="s"></p></section>
+<section class="card"><h3>How many players can your server handle?</h3><p class="s">Fits your last 7 days of tick times against player counts. Nothing extra runs on your server.</p><button type="button" class="btn" id="capacity">Test capacity</button><p id="capacity-result" role="status"></p></section></div>
+<section class="card"><h3>What is using your server</h3><p class="s">Share of tick thread time in the selected range (up to 7 days). Sampled, so treat small differences as noise.</p><div class="scroll"><table><thead><tr><th>Plugin</th><th>Average</th><th>Peak</th></tr></thead><tbody id="plugins"></tbody></table></div></section>
 <div class="charts" id="charts"></div>
 <section class="card" style="margin-top:12px"><h3>Busiest hours (average players, last 7 days, your time)</h3><div class="bars" id="hours"></div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></section>
 <section class="card"><h3>Downtime</h3><div id="outages"></div></section>
 </div>
 </main>
-<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
 <script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/chart.js"></script><script src="/assets/dashboard.js"></script>
 </body>
 </html>

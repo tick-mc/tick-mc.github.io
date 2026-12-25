@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; object-src 'none'">
+<meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<meta property="og:title" content="TickMC">
+<meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <title>Manage your server – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html" aria-current="page">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Join our Discord</a></nav></header>
+<header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html" aria-current="page">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Discord</a></nav></header>
 <main>
 <div class="narrow">
-<h2>Manage your server</h2>
+<h1 class="small">Manage your server</h1>
 <div id="result" class="msg" role="status" hidden></div>
 <section id="owner-login" class="card">
 <p>Run <code>tickmc owner</code> in your server console and paste the key here. The key is not saved in this browser.</p>
@@ -26,7 +29,7 @@
 <section class="card"><h3>Delete server</h3><p>Erases the dashboard and all its analytics. This cannot be undone.</p><form id="delete-form"><label for="confirm">Type DELETE</label><input id="confirm" autocomplete="off"><button class="btn danger">Delete server</button></form></section>
 </div></div>
 </main>
-<footer>TickMC collects server performance numbers only. No chat, messages or player names.</footer>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
 <script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/manage.js"></script>
 </body>
 </html>
