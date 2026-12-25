@@ -90,6 +90,43 @@ function render() {
     new Date(o.from * 1000).toLocaleString() + ' · ' + duration(o.seconds) + (o.ongoing ? ' (ongoing)' : '')));
   $('outages').replaceChildren(...(rows.length ? rows : [element('div', 's', 'No downtime recorded in this range.')]));
 }
+function health(d) {
+  const n = d.series.length, good = d.series.filter((p) => Number(p.mspt_high) <= 50 && Number(p.tps_low) >= 18).length;
+  $('health').textContent = n ? 'Health: ' + Math.round(good / n * 100) + '%' : 'Health: no data';
+  $('health-note').textContent = n ? (n - good) + ' of ' + n + ' time slots had TPS under 18 or a tick over 50 ms.' : '';
+}
+function usage(d) {
+  const rows = d.plugins.map((p) => {
+    const row = element('tr'), cell = element('td'), bar = element('i', 'meter');
+    bar.style.width = Math.min(100, p.avg) + '%';
+    cell.append(element('span', '', fmt(p.avg, 2) + '%'), bar);
+    row.append(element('td', '', p.name), cell, element('td', '', fmt(p.peak, 1) + '%'));
+    return row;
+  });
+  if (!rows.length) {
+    const row = element('tr'), cell = element('td', 's', 'No plugin data yet. Install TickMC 2.1 and wait a minute.');
+    cell.colSpan = 3;
+    row.append(cell);
+    rows.push(row);
+  }
+  $('plugins').replaceChildren(...rows);
+}
+// Least-squares line of tick time against players; the 90th percentile miss is kept as a safety margin.
+function capacity(series) {
+  const pts = series.map((p) => [Number(p.players), Number(p.mspt)]).filter((p) => p[0] >= 1 && p[1] > 0);
+  const xs = pts.map((p) => p[0]), low = Math.min(...xs), top = Math.max(...xs);
+  if (pts.length < 20 || top - low < 5) return 'Not enough data yet. This needs about 10 hours with players online, with the count varying by at least 5.';
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  const mx = mean(xs), my = mean(pts.map((p) => p[1]));
+  const slope = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+  if (slope <= 0.01) return 'Your tick time does not clearly rise with players yet (up to ' + Math.round(top) + ' online), so no limit can be estimated.';
+  const miss = pts.map((p) => p[1] - (my + slope * (p[0] - mx))).sort((a, b) => a - b);
+  const margin = Math.max(0, miss[Math.floor(miss.length * 0.9)]);
+  const at = (ms) => Math.max(0, Math.floor(mx + (ms - margin - my) / slope));
+  if (at(40) > top * 2) return 'At least ' + Math.round(top * 2) + ' players should run well. That is twice your observed peak, too far to estimate beyond.';
+  if (at(40) < 1) return 'Your tick time is already high with few players. Check the plugin list below before adding more.';
+  return 'Runs well up to about ' + at(40) + ' players. Expect lag past about ' + at(50) + '. Based on up to ' + Math.round(top) + ' players observed.';
+}
 async function loadStats() {
   const wanted = range;
   try {
@@ -97,7 +134,12 @@ async function loadStats() {
     if (wanted !== range) return;
     history = d;
     render();
+    health(d);
   } catch (e) { handle(e); }
+  try {
+    const p = await api('plugins', { query: { id, range: wanted }, token });
+    if (wanted === range) usage(p);
+  } catch (e) { if (e.status !== 404) handle(e); }
 }
 function start() {
   $('login').hidden = true;
@@ -133,6 +175,19 @@ $('login-form').addEventListener('submit', async (e) => {
     $('password').value = '';
     start();
   } catch (err) { message($('login-error'), err.message, true); }
+});
+$('copy').addEventListener('click', async () => {
+  const top = [...$('plugins').rows].slice(0, 5).map((r) => [...r.cells].map((c) => c.textContent).join('  '));
+  const text = [$('name').textContent + ' (' + range + ')', $('health').textContent, $('health-note').textContent, ...top].join('\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy failed'; }
+  setTimeout(() => { $('copy').textContent = 'Copy report'; }, 2000);
+});
+$('capacity').addEventListener('click', async () => {
+  $('capacity-result').textContent = 'Checking your history…';
+  try {
+    const d = await api('stats', { query: { id, range: '7d' }, token });
+    $('capacity-result').textContent = capacity(d.series);
+  } catch (e) { $('capacity-result').textContent = ''; handle(e); }
 });
 $('logout').addEventListener('click', () => showLogin());
 $('export').addEventListener('click', async () => {
