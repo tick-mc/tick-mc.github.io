@@ -8,14 +8,19 @@
 <meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <meta property="og:title" content="TickMC">
 <meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<link rel="canonical" href="https://tick-mc.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tick-mc.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f12">
 <title>Privacy – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Discord</a></nav></header>
-<main><div class="doc"><h1>Privacy</h1><h2>What the plugin sends</h2><p>Server name, player count, TPS, tick time, memory use, average ping, and plugin names with their share of tick time. It does not send chat, messages or player names.</p><h2>Addresses and passwords</h2><p>Your IP address is stored only as a keyed hash, to limit servers per address and slow down password guessing. Viewing passwords are stored hashed.</p><h2>How long data is kept</h2><p>Performance history is kept for 150 days and plugin usage for 7 days. Deleting a server removes it from the live database; daily backups can still hold it until the newest 14 backups have replaced it.</p><h2>In your browser</h2><p>After you sign in, a sign-in token is saved in this browser. Signing out removes it.</p><h2>Who handles it</h2><p>The website is hosted on GitHub Pages, requests pass through a Cloudflare Worker, and data is stored on spudmc.com.</p></div></main>
-<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
+<main><div class="doc"><h1>Privacy</h1><h2>What the plugin sends</h2><p>Server name, player count, TPS, tick time, memory use, average ping, and plugin names with their share of tick time. You can turn plugin names off with plugin-usage in config.yml. It does not send chat, messages or player names.</p><h2>Addresses and passwords</h2><p>Your IP address is stored only as a keyed hash, to limit servers per address and slow down password guessing. Viewing passwords are stored hashed.</p><h2>How long data is kept</h2><p>Performance history is kept for 150 days and plugin usage for 7 days. Deleting a server removes it from the live database; daily backups can still hold it for about 14 more days.</p><h2>In your browser</h2><p>After you sign in, a sign-in token is saved in this browser. Signing out removes it and cancels it on the server.</p><h2>Who handles it</h2><p>The website is hosted on GitHub Pages, requests pass through a Cloudflare Worker, and data is stored on spudmc.com.</p></div></main>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/changelog.html">Changelog</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
 <script src="/config.js"></script><script src="/assets/common.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
 };
 class ApiError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
+  constructor(status, message, code) { super(message); this.status = status; this.code = code || ''; }
 }
 async function request(action, { query = {}, body, token, key } = {}) {
   const url = CFG.api + '?' + new URLSearchParams({ a: action, ...query });
@@ -25,7 +25,7 @@ async function request(action, { query = {}, body, token, key } = {}) {
   }
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    throw new ApiError(res.status, data.message || 'The server answered with an error (' + res.status + ').');
+    throw new ApiError(res.status, data.message || (res.status === 429 && 'Too many attempts. Try again later.') || 'The server answered with an error (' + res.status + ').', data.error);
   }
   return res;
 }

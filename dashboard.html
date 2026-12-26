@@ -8,6 +8,11 @@
 <meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <meta property="og:title" content="TickMC">
 <meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tick-mc.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f12">
 <title>Dashboard – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
@@ -16,11 +21,12 @@
 <header><nav class="nav"><a class="logo" href="/index.html"><img src="/assets/icon.svg" alt="">TickMC</a><a class="item" href="/index.html">Home</a><a class="item" href="/downloads.html">Downloads</a><a class="item" href="/setup.html">Setup</a><a class="item" href="/manage.html">Manage</a><a class="discord" href="https://dsc.gg/tickmc" target="_blank" rel="noopener noreferrer">Discord</a></nav></header>
 <main>
 <section id="login" class="card narrow" hidden>
-<h2>Server dashboard</h2><div id="login-error" class="msg bad" role="alert" hidden></div>
+<h1 class="small">Server dashboard</h1><div id="login-error" class="msg bad" role="alert" hidden></div>
 <form id="login-form"><label for="password">Viewing password</label><input id="password" type="password" autocomplete="current-password" required maxlength="72"><button class="btn">View stats</button></form>
 </section>
 <div id="dash" hidden>
 <div class="row"><div><h2 id="name" style="margin:0">Loading…</h2><strong id="state"></strong> <span class="s" id="seen"></span></div><button id="logout" type="button" class="btn ghost push">Sign out</button></div>
+<div id="demo-note" class="msg" hidden>This is a demo with made-up numbers. <a href="/setup.html">Set up your own dashboard</a>.</div>
 <div id="problem" class="msg bad" role="alert" hidden></div><div id="alerts" aria-live="polite"></div>
 <div class="stats"><article class="card"><div class="k">Players</div><div class="v" id="c-players">–</div></article><article class="card"><div class="k">TPS (1 min)</div><div class="v" id="c-tps">–</div></article><article class="card"><div class="k">MSPT</div><div class="v" id="c-mspt">–</div></article><article class="card"><div class="k">RAM</div><div class="v" id="c-ram">–</div></article><article class="card"><div class="k">Ping</div><div class="v" id="c-ping">–</div></article><article class="card"><div class="k">Peak today (UTC)</div><div class="v" id="c-today">–</div></article><article class="card"><div class="k">All-time peak</div><div class="v" id="c-all">–</div></article><article class="card"><div class="k">Uptime</div><div class="v" id="c-uptime">–</div><div class="s" id="uptime-range"></div></article></div>
 <div class="row"><button type="button" class="btn ghost active" data-range="1h" aria-pressed="true">1 hour</button><button type="button" class="btn ghost" data-range="24h" aria-pressed="false">24 hours</button><button type="button" class="btn ghost" data-range="7d" aria-pressed="false">7 days</button><button type="button" class="btn ghost" data-range="30d" aria-pressed="false">30 days</button><button type="button" class="btn ghost" data-range="150d" aria-pressed="false">150 days</button><button id="export" type="button" class="btn ghost push">Export CSV</button></div>
@@ -33,7 +39,7 @@
 <section class="card"><h3>Downtime</h3><div id="outages"></div></section>
 </div>
 </main>
-<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
-<script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/chart.js"></script><script src="/assets/dashboard.js"></script>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/changelog.html">Changelog</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
+<script src="/config.js"></script><script src="/assets/common.js"></script><script src="/assets/demo-data.js"></script><script src="/assets/chart.js"></script><script src="/assets/dashboard.js"></script>
 </body>
 </html>
