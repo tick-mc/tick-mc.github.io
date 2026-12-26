@@ -1,11 +1,12 @@
 'use strict';
 const id = new URLSearchParams(location.search).get('s') || '';
 const tokenKey = 'tickmc-token-' + id;
+const get = DEMO ? demoApi : api;
 let token = store.get(tokenKey), range = '1h', history = null, timers = [];
 
 const CHARTS = [
   ['players', 'Players online', 'players', {}],
-  ['tps', 'TPS', 'TPS', { min: 20, limit: 18 }],
+  ['tps', 'TPS', 'TPS', { max: 20, limit: 18 }],
   ['mspt', 'MSPT', 'ms', { min: 50, limit: 50 }],
   ['ram', 'RAM used', 'MB', {}],
   ['ping', 'Average ping', 'ms', {}]
@@ -28,8 +29,9 @@ function showLogin(text) {
   message($('login-error'), text || '', true);
 }
 function handle(error) {
+  // Only the API itself may say a dashboard is gone; an outage must not sign people out.
   if (error.status === 401) showLogin('Enter the password to continue.');
-  else if (error.status === 404) showLogin(error.message);
+  else if (error.code === 'not_found') showLogin(error.message);
   else message($('problem'), error.message, true);
 }
 function card(name, value, level) {
@@ -38,7 +40,7 @@ function card(name, value, level) {
 }
 async function loadLive() {
   try {
-    const d = await api('live', { query: { id }, token });
+    const d = await get('live', { query: { id }, token });
     message($('problem'), '');
     $('name').textContent = d.name;
     const l = d.last, on = d.online;
@@ -104,7 +106,7 @@ function usage(d) {
     return row;
   });
   if (!rows.length) {
-    const row = element('tr'), cell = element('td', 's', 'No plugin data yet. Install TickMC 2.1 and wait a minute.');
+    const row = element('tr'), cell = element('td', 's', 'No plugin data yet. Check that plugin-usage is on in config.yml and wait a minute.');
     cell.colSpan = 3;
     row.append(cell);
     rows.push(row);
@@ -130,14 +132,14 @@ function capacity(series) {
 async function loadStats() {
   const wanted = range;
   try {
-    const d = await api('stats', { query: { id, range: wanted }, token });
+    const d = await get('stats', { query: { id, range: wanted }, token });
     if (wanted !== range) return;
     history = d;
     render();
     health(d);
   } catch (e) { handle(e); }
   try {
-    const p = await api('plugins', { query: { id, range: wanted }, token });
+    const p = await get('plugins', { query: { id, range: wanted }, token });
     if (wanted === range) usage(p);
   } catch (e) { if (e.status !== 404) handle(e); }
 }
@@ -185,11 +187,14 @@ $('copy').addEventListener('click', async () => {
 $('capacity').addEventListener('click', async () => {
   $('capacity-result').textContent = 'Checking your history…';
   try {
-    const d = await api('stats', { query: { id, range: '7d' }, token });
+    const d = await get('stats', { query: { id, range: '7d' }, token });
     $('capacity-result').textContent = capacity(d.series);
   } catch (e) { $('capacity-result').textContent = ''; handle(e); }
 });
-$('logout').addEventListener('click', () => showLogin());
+$('logout').addEventListener('click', () => {
+  api('logout', { token, body: {} }).catch(() => { /* the local copy is removed either way */ });
+  showLogin();
+});
 $('export').addEventListener('click', async () => {
   try {
     const blob = await (await request('export', { query: { id, range }, token })).blob();
@@ -203,9 +208,13 @@ $('export').addEventListener('click', async () => {
   } catch (e) { handle(e); }
 });
 window.addEventListener('resize', render);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token) { loadLive(); loadStats(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (token || DEMO)) { loadLive(); loadStats(); } });
 
-if (!/^[0-9a-f]{32}$/.test(id)) {
+if (DEMO) {
+  $('demo-note').hidden = false;
+  $('logout').hidden = $('export').hidden = true;
+  start();
+} else if (!/^[0-9a-f]{32}$/.test(id)) {
   $('login-form').hidden = true;
   $('login').hidden = false;
   message($('login-error'), 'This link is incomplete. Copy the whole dashboard link from your server console, or type /tickmc.', true);

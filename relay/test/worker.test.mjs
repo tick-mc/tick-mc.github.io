@@ -145,3 +145,12 @@ test('passes an API error through with CORS intact', async () => {
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://tick-mc.github.io');
   assert.equal((await res.json()).error, 'forbidden');
 });
+
+test('hides a web page returned by the host when the API is missing', async () => {
+  upstream(async () => new Response('<h1>Page not found</h1>', { status: 404, headers: { 'Content-Type': 'text/html' } }));
+  const res = await worker.fetch(new Request('https://relay.example/index.php?a=ping', {
+    headers: { Origin: 'https://tick-mc.github.io' }
+  }), env);
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).error, 'api_missing');
+});

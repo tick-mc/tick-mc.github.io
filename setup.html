@@ -8,6 +8,11 @@
 <meta name="description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
 <meta property="og:title" content="TickMC">
 <meta property="og:description" content="Performance monitoring for Minecraft servers: TPS, tick time, memory, players and plugin usage.">
+<link rel="canonical" href="https://tick-mc.github.io/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tick-mc.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f12">
 <title>Setup – TickMC</title>
 <link rel="icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/site.css">
@@ -23,6 +28,7 @@
 <li>Open the link and enter the password. Share both with anyone who should see the stats.</li></ol>
 <section class="card"><h2>Commands (operators)</h2>
 <p><code>/tickmc</code> link, password and connection status</p>
+<p><code>/tickmc stats</code> live TPS, MSPT, players, ping and RAM</p>
 <p><code>/tickmc password &lt;new&gt;</code> change the viewing password</p>
 <p><code>/tickmc newlink</code> get a new link</p>
 <p><code>/tickmc delete confirm</code> delete the dashboard and history</p>
@@ -33,9 +39,17 @@
 <p>Each IP address can have 3 servers. Servers on shared hosting may share an IP with other customers.</p>
 <p>History is kept for 150 days. A server that stays silent for 150 days is removed.</p>
 <p>Keep your <code>plugins/TickMC</code> folder private and backed up: it holds your owner key and password.</p>
-<p>On Folia, TPS and MSPT show the slowest region that has players in it.</p></section><section class="faq"><h2>Frequently asked questions</h2><details><summary>Will TickMC slow my server down?</summary><p>Sending happens in the background. Plugin usage is measured by sampling the tick thread 50 times a second, which adds a small overhead.</p></details><details><summary>Why is a plugin missing from the list?</summary><p>Only the busiest plugins in each report are listed, and work done off the tick thread is not counted.</p></details><details><summary>I lost my password.</summary><p>Run /tickmc to see it. If it was changed on the website, set a new one with /tickmc password.</p></details></section></div>
+<p>A password you set with <code>/tickmc password</code> can appear in your server log, like any command. Use the <a href="/manage.html">Manage page</a> to avoid that.</p>
+<p>On Folia, TPS and MSPT show the slowest region that has players in it.</p></section><section class="faq"><h2>Frequently asked questions</h2><details><summary>Will TickMC slow my server down?</summary><p>Sending happens in the background. Plugin usage is measured by sampling the tick thread 50 times a second, which adds a small overhead.</p></details><details><summary>Why is a plugin missing from the list?</summary><p>Only the busiest plugins in each report are listed, and work done off the tick thread is not counted.</p></details><details><summary>The console says the website cannot be reached.</summary><p>Your stats are kept in memory for up to two days at the default interval and sent when the connection returns. Check that your host allows outgoing HTTPS, and update Java if the message mentions SSL.</p></details><details><summary>The console says this IP already has 3 servers.</summary><p>Delete one with /tickmc delete confirm or on the Manage page. On shared hosting, another customer may be using your IP address. Ask in our Discord.</p></details><details><summary>I lost my password.</summary><p>Run /tickmc to see it. If it was changed on the website, set a new one with /tickmc password.</p></details></section><section class="card"><h2>Settings in config.yml</h2>
+<p><code>server-name</code> the name on your dashboard</p>
+<p><code>interval-seconds</code> how often stats are sent, 10 to 240</p>
+<p><code>alerts</code> and <code>alert-tps</code> in-game warnings for operators when TPS stays low</p>
+<p><code>plugin-usage</code> set to false to stop measuring plugins and sending their names</p>
+<p><code>notify-ops-on-join</code> show operators the link when they join</p>
+<p>Type <code>/tickmc reload</code> after a change.</p></section>
+</div>
 </main>
-<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
+<footer><nav aria-label="Footer"><a href="/downloads.html">Downloads</a><a href="/setup.html">Setup</a><a href="/manage.html">Manage</a><a href="/changelog.html">Changelog</a><a href="/privacy.html">Privacy</a></nav>TickMC collects server performance data, including the server name and plugin usage. No chat, messages or player names.</footer>
 <script src="/config.js"></script><script src="/assets/common.js"></script>
 </body>
 </html>

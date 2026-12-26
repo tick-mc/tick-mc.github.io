@@ -101,6 +101,12 @@ export default {
       return json({ error: 'relay_unreachable', message: 'The TickMC service is unreachable right now. Try again in a moment.' }, 502, headers);
     }
 
+    // The API only ever sends JSON or CSV. Anything else is the web host's own page, for example its 404.
+    const type = upstream.headers.get('Content-Type') || '';
+    if (upstream.status !== 204 && !(upstream.status >= 300 && upstream.status < 400) && !/^(application\/json|text\/csv)/i.test(type)) {
+      return json({ error: 'api_missing', message: 'The TickMC service is offline for maintenance. Your data is safe. Try again later.' }, 502, headers);
+    }
+
     const out = new Headers(headers);
     for (const name of RESPONSE_HEADERS) {
       const value = upstream.headers.get(name);
